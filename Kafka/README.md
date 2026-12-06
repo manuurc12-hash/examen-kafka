@@ -1,5 +1,7 @@
 # Practicas de Apache Kafka
 
+Repositorio: https://github.com/manuurc12-hash/examen-kafka
+
 Proyecto con Docker Compose y scripts Python para las tres actividades del modulo.
 
 ## Requisitos
