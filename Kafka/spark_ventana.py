@@ -3,7 +3,7 @@ import os
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import (
     avg,
-    cast,
+    col,
     from_json,
     round,
     to_timestamp,
@@ -42,12 +42,12 @@ raw = (
 )
 
 datos = (
-    raw.select(cast("value", "string").alias("json"))
-    .select(from_json("json", schema).alias("dato"))
+    raw.select(col("value").cast("string").alias("json"))
+    .select(from_json(col("json"), schema).alias("dato"))
     .select(
-        "dato.sensor_id",
-        "dato.temperatura",
-        to_timestamp("dato.timestamp").alias("event_time"),
+        col("dato.sensor_id").alias("sensor_id"),
+        col("dato.temperatura").alias("temperatura"),
+        to_timestamp(col("dato.timestamp")).alias("event_time"),
     )
 )
 
@@ -58,9 +58,9 @@ ventanas = (
 )
 
 resultado = ventanas.select(
-    "window",
-    "sensor_id",
-    round("temp_media", 2).alias("temp_media"),
+    col("window"),
+    col("sensor_id"),
+    round(col("temp_media"), 2).alias("temp_media"),
 )
 
 query = (
